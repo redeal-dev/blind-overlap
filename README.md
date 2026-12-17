@@ -1,4 +1,6 @@
-# Blind Overlap v0.1
+# Blind Overlap
+
+Live app: **[blindoverlap.com](https://blindoverlap.com)**
 
 Zero-signup, zero-database, zero-backend-code static web app for two-party private overlap checks over the open
 [Redeal](https://redeal.dev) `overlap.v1` clearing protocol (server `v2.3.0`). Plaintext lists and the per-deal
