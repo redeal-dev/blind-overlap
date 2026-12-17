@@ -353,7 +353,12 @@ export function Layout({
       <main className="workspace">{children}</main>
       <footer className="site-footer">
         <div className="site-footer-inner">
-          <span>Private browser overlap check.</span>
+          <span>
+            Private browser overlap check. Support &amp; feature requests:{" "}
+            <a className="footer-link" href="mailto:hello@redeal.dev">
+              hello@redeal.dev
+            </a>
+          </span>
           <a
             className="footer-link"
             href="/verify"
