@@ -1,3 +1,4 @@
+import { PINNED_PUBKEY_SHA256 } from "../crypto/pubkey";
 import { PageHead } from "./Layout";
 
 export function WhyPage() {
@@ -84,6 +85,81 @@ export function WhyPage() {
           </li>
         </ul>
       </section>
+
+      <details className="tech-details">
+        <summary>Technical details (hashing, commitments &amp; signatures)</summary>
+        <div className="tech-details-body">
+          <p className="muted-copy">
+            Exact primitives used in your browser and by Redeal's <code>overlap.v1</code> clearing protocol.
+          </p>
+          <dl className="kv-grid">
+            <div>
+              <dt>Key derivation</dt>
+              <dd>
+                32-byte random secret <code>p0</code> (Base64url in <code>#p=</code>) passed through{" "}
+                <code>HKDF-SHA256</code> (salt <code>blind-overlap-kdf-v1:&#123;deal_id&#125;</code>, info{" "}
+                <code>pepper-v1:&#123;preset_id&#125;</code>) into a non-extractable 256-bit HMAC key. Raw{" "}
+                <code>p0</code> bytes are zeroed immediately after derivation.
+              </dd>
+            </div>
+            <div>
+              <dt>Row blinding</dt>
+              <dd>
+                Domain-separated <code>HMAC-SHA256(key, "v1:&#123;preset_id&#125;:&#123;normalized_item&#125;")</code>{" "}
+                producing 64 lowercase hex characters per unique row.
+              </dd>
+            </div>
+            <div>
+              <dt>Decoy padding</dt>
+              <dd>
+                Unused slots up to <code>max_items</code> (100, 250, or 1,000) are filled with fresh 32-byte{" "}
+                <code>crypto.getRandomValues</code> hex tags, never derived from the shared secret, then sorted in byte
+                order.
+              </dd>
+            </div>
+            <div>
+              <dt>Commit-reveal</dt>
+              <dd>
+                Each browser commits{" "}
+                <code>"sha256:" || hex(sha256(JCS(&#123;"tags": [...]&#125;) || raw_32_byte_salt))</code> using strict
+                RFC 8785 JCS before either side reveals. Revealed tags and salts stay in zeroized RAM on the clearing
+                server and are wiped on completion.
+              </dd>
+            </div>
+            <div>
+              <dt>Settings lock</dt>
+              <dd>
+                <code>
+                  terms_hash = "sha256:" || hex(sha256(JCS(&#123;"max_items": ..., "mode": ..., "p0_bind": ...,
+                  "preset_id": ...&#125;)))
+                </code>{" "}
+                with <code>p0_bind = "sha256:" || hex(sha256("blind-overlap-p0-bind-v1:" || p0_b64url))</code> over
+                the 43-character Base64url <code>#p=</code> secret. The partner's browser recomputes this before
+                committing and rejects any mismatch.
+              </dd>
+            </div>
+            <div>
+              <dt>Signed receipts</dt>
+              <dd>
+                FIPS 204 ML-DSA-65 signature (empty context) over canonical <code>JCS</code> of the receipt (excluding{" "}
+                <code>signature</code>), verified offline via <code>@noble/post-quantum</code> against raw key digest{" "}
+                <code>{PINNED_PUBKEY_SHA256}</code> by default (overridable via <code>VITE_REDEAL_PUBKEY</code> or a
+                custom key in the verifier).
+              </dd>
+            </div>
+            <div>
+              <dt>Browser hygiene</dt>
+              <dd>
+                Zero cookies, browser storage, or third-party requests. URL <code>#</code> fragments are captured in
+                memory and removed via <code>history.replaceState</code> before React renders. Responses enforce{" "}
+                <code>Referrer-Policy: no-referrer</code>, <code>Cache-Control: no-store</code>, and a self-hosted{" "}
+                <code>Content-Security-Policy</code> (<code>default-src 'self'</code>, <code>object-src 'none'</code>
+                , <code>frame-ancestors 'none'</code>, inline SVG favicon via <code>img-src 'self' data:</code>).
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </details>
 
       <div className="button-row">
         <a className="btn btn-primary" href="/">

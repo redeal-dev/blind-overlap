@@ -124,6 +124,7 @@ function installPreviewHeaders(middlewares: MiddlewareStack): void {
   middlewares.use((_req, res, next) => {
     res.setHeader("Content-Security-Policy", PREVIEW_CSP);
     res.setHeader("Referrer-Policy", "no-referrer");
+    res.setHeader("Cache-Control", "no-store");
     res.setHeader("X-Content-Type-Options", "nosniff");
     next();
   });

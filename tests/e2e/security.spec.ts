@@ -554,8 +554,16 @@ test("why page: philosophy, privacy & boundary sections, 360px layout, and safe 
   await expect(page.getByRole("heading", { name: "How it protects your list" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Security boundaries" })).toBeVisible();
 
+  await page.locator(".tech-details summary").click();
+  await expect(page.locator(".tech-details")).toContainText("HKDF-SHA256");
+  await expect(page.locator(".tech-details")).toContainText("HMAC-SHA256");
+  await expect(page.locator(".tech-details")).toContainText("ML-DSA-65");
+  await expect(page.locator(".tech-details")).toContainText(
+    "sha256:558a69843481afe8db71f05fefeccd6c846a9a0bd079de5c987f74bffd6a7159",
+  );
+
   await page.setViewportSize({ width: 360, height: 780 });
-  await expectNoOverflow(page, "why page at 360px");
+  await expectNoOverflow(page, "why page with expanded technical details at 360px");
 
   await page.goto(`${BASE}/why/`);
   await expect(page.getByRole("heading", { name: "Why Blind Overlap" })).toBeVisible();
