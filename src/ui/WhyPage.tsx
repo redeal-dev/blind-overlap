@@ -78,10 +78,13 @@ export function WhyPage() {
             invite tokens are logged.
           </li>
           <li>
-            <strong>Check it yourself.</strong> Your browser runs this site's JavaScript locally to scramble your list.
-            Watch your browser's Network tab (DevTools) to confirm zero domains, emails, or company names leave this
-            tab, and verify receipts locally on the <a href="/verify">receipt verifier</a> or with the Redeal CLI:{" "}
-            <code>uvx redeal verify cert.json</code>.
+            <strong>Check it yourself.</strong> This site's source is open on{" "}
+            <a href="https://github.com/redeal-dev/blind-overlap" target="_blank" rel="noopener">
+              GitHub
+            </a>
+            , and your browser runs it locally to scramble your list. Watch your browser's Network tab (DevTools) to
+            confirm zero domains, emails, or company names leave this tab, and verify receipts locally on the{" "}
+            <a href="/verify">receipt verifier</a> or with the Redeal CLI: <code>uvx redeal verify cert.json</code>.
           </li>
         </ul>
       </section>

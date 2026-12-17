@@ -2,6 +2,8 @@
   "name": "blind-overlap",
   "version": "0.1.0",
   "license": "MIT",
+  "homepage": "https://blindoverlap.com",
+  "repository": "https://github.com/redeal-dev/blind-overlap",
   "private": true,
   "type": "module",
   "description": "Zero-signup, zero-database private 2-party overlap checks over the Redeal overlap.v1 clearing protocol.",

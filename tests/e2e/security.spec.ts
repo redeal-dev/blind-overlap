@@ -542,10 +542,14 @@ test("why page: philosophy, privacy & boundary sections, 360px layout, and safe 
   await page.goto(`${BASE}/`);
   const idleWhy = page.locator(".topbar-nav a", { hasText: "Why" });
   const idleVerify = page.locator(".site-footer a", { hasText: "Verify a receipt" });
+  const footerGithub = page.locator(".site-footer a", { hasText: "GitHub" });
   await expect(idleWhy).not.toHaveAttribute("target", "_blank");
   await expect(idleWhy).not.toHaveAttribute("aria-current", "page");
   await expect(idleVerify).not.toHaveAttribute("target", "_blank");
   await expect(idleVerify).not.toHaveAttribute("aria-current", "page");
+  await expect(footerGithub).toHaveAttribute("href", "https://github.com/redeal-dev/blind-overlap");
+  await expect(footerGithub).toHaveAttribute("target", "_blank");
+  await expect(footerGithub).toHaveAttribute("rel", "noopener");
   await idleWhy.click();
   await page.waitForURL(`${BASE}/why`);
   await expect(page.locator(".topbar-nav a", { hasText: "Why" })).toHaveAttribute("aria-current", "page");
@@ -553,6 +557,10 @@ test("why page: philosophy, privacy & boundary sections, 360px layout, and safe 
   await expect(page.getByRole("heading", { name: "The problem" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "How it protects your list" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Security boundaries" })).toBeVisible();
+  const whyGithub = page.locator("main a", { hasText: "GitHub" });
+  await expect(whyGithub).toHaveAttribute("href", "https://github.com/redeal-dev/blind-overlap");
+  await expect(whyGithub).toHaveAttribute("target", "_blank");
+  await expect(whyGithub).toHaveAttribute("rel", "noopener");
 
   await page.locator(".tech-details summary").click();
   await expect(page.locator(".tech-details")).toContainText("HKDF-SHA256");

@@ -354,20 +354,30 @@ export function Layout({
       <footer className="site-footer">
         <div className="site-footer-inner">
           <span>
-            Private browser overlap check. Support &amp; feature requests:{" "}
+            Open-source browser overlap check. Support &amp; feature requests:{" "}
             <a className="footer-link" href="mailto:hello@redeal.dev">
               hello@redeal.dev
             </a>
           </span>
-          <a
-            className="footer-link"
-            href="/verify"
-            aria-current={verifyActive ? "page" : undefined}
-            target={leaveActive ? "_blank" : undefined}
-            rel={leaveActive ? "noopener" : undefined}
-          >
-            Verify a receipt
-          </a>
+          <div className="footer-links">
+            <a
+              className="footer-link"
+              href="https://github.com/redeal-dev/blind-overlap"
+              target="_blank"
+              rel="noopener"
+            >
+              GitHub
+            </a>
+            <a
+              className="footer-link"
+              href="/verify"
+              aria-current={verifyActive ? "page" : undefined}
+              target={leaveActive ? "_blank" : undefined}
+              rel={leaveActive ? "noopener" : undefined}
+            >
+              Verify a receipt
+            </a>
+          </div>
         </div>
       </footer>
     </div>

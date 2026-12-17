@@ -201,6 +201,13 @@ a {
   color: var(--text-muted);
 }
 
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
 .footer-link {
   color: var(--text-secondary);
   text-decoration: underline;
